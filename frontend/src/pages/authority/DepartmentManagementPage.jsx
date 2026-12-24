@@ -110,11 +110,10 @@ export function DepartmentManagementPage() {
                     </div>
                   </div>
                   <span
-                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap ${
-                      open === 0 || pct >= 50
+                    className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap ${open === 0 || pct >= 50
                         ? 'bg-[#D1FAE5] text-[#059669]'
                         : 'bg-[#FEF3C7] text-[#D97706]'
-                    }`}
+                      }`}
                   >
                     {total === 0 ? 'Idle' : open === 0 ? 'Clear' : `${open} Active`}
                   </span>
