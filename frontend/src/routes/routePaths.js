@@ -1,0 +1,35 @@
+export const ROUTE_PATHS = {
+  HOME: '/',
+  UNAUTHORIZED: '/unauthorized',
+  LOGIN: '/login',
+  REGISTER: '/register',
+  FORGOT_PASSWORD: '/forgot-password',
+  RESET_PASSWORD: '/reset-password',
+
+  CITIZEN: {
+    OVERVIEW: '/citizen/overview',
+    REPORT: '/citizen/report',
+    REPORTS: '/citizen/reports',
+    REPORT_DETAIL: '/citizen/reports/:id',
+    NEARBY: '/citizen/nearby',
+    ASSISTANT: '/citizen/assistant',
+    NOTIFICATIONS: '/citizen/notifications',
+    PROFILE: '/citizen/profile',
+    SETTINGS: '/citizen/settings',
+  },
+
+  AUTHORITY: {
+    OVERVIEW: '/authority/overview',
+    INCIDENTS: '/authority/incidents',
+    INCIDENT_DETAIL: '/authority/incidents/:id',
+    MAP: '/authority/map',
+    AI_DETECTION: '/authority/ai-detection',
+    PRIORITY_QUEUE: '/authority/priority-queue',
+    ANALYTICS: '/authority/analytics',
+    DEPARTMENTS: '/authority/departments',
+    ASSISTANT: '/authority/assistant',
+    NOTIFICATIONS: '/authority/notifications',
+    PROFILE: '/authority/profile',
+    SETTINGS: '/authority/settings',
+  },
+};
