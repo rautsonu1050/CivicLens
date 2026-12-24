@@ -240,14 +240,14 @@ export function LandingPage() {
               <h1 className="font-[Manrope] text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#0A1F44] leading-[1.08]">
                 See the Problem.
                 <br />
-                Report the{' '}
+                Report {' '}
                 <span className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
                   Change.
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg text-[#334155] max-w-md leading-relaxed">
-                A smart civic platform to detect, report and resolve public infrastructure issues.
+                 Snap a photo or video of potholes, garbage, or broken streetlights and track every repair live until it&apos;s fixed.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">

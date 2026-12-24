@@ -24,11 +24,12 @@ export function DashboardLayout({ role = ROLES.CITIZEN, user, children }) {
   const unreadCount = notifications?.unreadCount ?? 0;
 
   const handleLogout = async () => {
+    navigate('/', { replace: true });
     if (auth?.logout) {
       await auth.logout();
     }
+    notifications?.clearUnread?.();
     toast.success('Signed out successfully.');
-    navigate('/login');
   };
 
   return (

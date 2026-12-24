@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/common/PageHeader.jsx';
 import { Card, CardHeader, CardTitle, CardDescription } from '../../components/common/Card.jsx';
 import { Button } from '../../components/common/Button.jsx';
 import { PriorityBadge } from '../../components/common/PriorityBadge.jsx';
+import { PolygonDetectionOverlay } from '../../components/ai/PolygonDetectionOverlay.jsx';
 import { aiDetectionService } from '../../services/aiDetectionService.js';
 
 export function AIDetectionPage() {
@@ -50,7 +51,7 @@ export function AIDetectionPage() {
       <PageHeader
         eyebrow="Computer Vision"
         title="AI Detection Lab"
-        description="Upload or drop a civic photo to run live YOLOv8 detection, quality validation, and severity scoring."
+        description="Upload or drop a civic photo to run live YOLOv8 + Vision AI contour detection, quality validation, and severity scoring."
         actions={
           <Button
             variant="primary"
@@ -82,7 +83,6 @@ export function AIDetectionPage() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Visual Detection Frame */}
         <Card className="lg:col-span-7 space-y-4">
           <CardHeader>
             <div>
@@ -91,7 +91,7 @@ export function AIDetectionPage() {
                 Visual Detection Frame
               </CardTitle>
               <CardDescription>
-                Live bounding boxes returned by the CivicLens CV model.
+                Live polygon contours returned by the CivicLens CV model.
               </CardDescription>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[#4F46E5]">
@@ -123,26 +123,13 @@ export function AIDetectionPage() {
                   }}
                   className="block max-h-[380px] w-auto h-auto rounded-lg"
                 />
-                {!isAnalyzing &&
-                  detections.map((det, idx) => {
-                    const box = det.bounding_box || {};
-                    if (typeof box.x1 !== 'number') return null;
-                    const left = `${(box.x1 / imgSize.width) * 100}%`;
-                    const top = `${(box.y1 / imgSize.height) * 100}%`;
-                    const width = `${((box.x2 - box.x1) / imgSize.width) * 100}%`;
-                    const height = `${((box.y2 - box.y1) / imgSize.height) * 100}%`;
-                    return (
-                      <div
-                        key={idx}
-                        style={{ left, top, width, height }}
-                        className="absolute border-2 border-[#EF4444] bg-[#EF4444]/10 rounded pointer-events-none"
-                      >
-                        <span className="inline-block px-1.5 py-0.5 bg-[#EF4444] text-white text-[10px] font-bold uppercase whitespace-nowrap">
-                          {det.class} · {Math.round(det.confidence * 100)}%
-                        </span>
-                      </div>
-                    );
-                  })}
+                {!isAnalyzing && (
+                  <PolygonDetectionOverlay
+                    detections={detections}
+                    imgWidth={imgSize.width}
+                    imgHeight={imgSize.height}
+                  />
+                )}
               </div>
             ) : (
               <button
@@ -160,7 +147,6 @@ export function AIDetectionPage() {
           </div>
         </Card>
 
-        {/* Detections & Telemetry */}
         <div className="lg:col-span-5 space-y-6">
           <Card>
             <CardHeader>
@@ -168,7 +154,7 @@ export function AIDetectionPage() {
                 <CardTitle>Detected Issues</CardTitle>
                 <CardDescription>
                   {result
-                    ? `${detections.length} bounding box(es) detected`
+                    ? `${detections.length} region(s) detected`
                     : 'Upload an image to see live CV outputs'}
                 </CardDescription>
               </div>
@@ -185,7 +171,7 @@ export function AIDetectionPage() {
             <div className="space-y-4">
               {detections.length === 0 && result && (
                 <p className="text-xs text-[#64748B]">
-                  No bounding box detections above threshold for this image.
+                  No defect detections above threshold for this image.
                 </p>
               )}
 
@@ -236,7 +222,7 @@ export function AIDetectionPage() {
               <div className="flex justify-between">
                 <dt className="text-[#64748B]">Model Version</dt>
                 <dd className="font-semibold text-[#0F172A]">
-                  {result?.model_info?.model_version || 'civiclens-cv-v2.0'}
+                  {result?.model_info?.model_version || 'civiclens-cv-v2.2-hybrid'}
                 </dd>
               </div>
               <div className="flex justify-between">
