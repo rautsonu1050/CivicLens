@@ -240,7 +240,7 @@ export function LandingPage() {
               <h1 className="font-[Manrope] text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#0A1F44] leading-[1.08]">
                 See the Problem.
                 <br />
-                Report {' '}
+                Report to {' '}
                 <span className="bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent">
                   Change.
                 </span>
