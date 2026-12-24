@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies & virtual environments
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+
+# Builds & local runtime data
+frontend/dist/
+frontend/dist-ssr/
+frontend/test-results/
+backend/uploads/
+ai-engine/data/
+*.zip
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
